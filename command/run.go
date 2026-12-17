@@ -16,7 +16,11 @@ func Run(cfg *config.Config) cli.ActionFunc {
 
 		if len(parts.String()) > 0 {
 			if cfg.JSONOutput {
-				json, _ := json.Marshal(parts)
+				json, err := json.Marshal(parts)
+				if err != nil {
+					return fmt.Errorf("failed to marshal JSON: %w", err)
+				}
+
 				fmt.Println(string(json))
 			} else {
 				fmt.Println(parts)
